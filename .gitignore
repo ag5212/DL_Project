@@ -1,0 +1,13 @@
+# generated data (recreate with prepare_data.py)
+data/*.npy
+
+# raw per-step rewards (large; recreate with the run_*.py scripts)
+results/**/*.npy
+results/**/*.json
+*.tmp
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/

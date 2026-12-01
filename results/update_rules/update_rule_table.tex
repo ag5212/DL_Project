@@ -1,0 +1,19 @@
+\begin{table*}[t]
+\caption{Cumulative regret at 2.5M rounds by update rule (mean last-100k accuracy in brackets). Ten-seed cells: mean $\pm$ sample std; collapsed: last-100k accuracy below 20\%; ``higher regret than A compares paired seeds.}
+\label{tab:rules-regret}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Setting & Rule A & Rule B (weight 1) & Capped rule C (weight $\le$ 10) & Rule C (weight up to 1,400) \\
+\midrule
+NB2, stationary, seed 0 & 350k (81.9\%) & 356k (81.8\%) & 407k (78.6\%) & 755k (64.4\%) \\
+NB3, stationary, seed 0 & 606k (73.0\%) & 586k (74.4\%) & 2,021k (11.7\%) & 1,179k (46.1\%) \\
+NB2, stationary, 10 seeds & 361k $\pm$ 8k (81.3\%) & 361k $\pm$ 8k (81.2\%); higher regret than A on 5/10 seeds & 397k $\pm$ 9k (79.2\%); higher regret than A on 10/10 seeds & 802k $\pm$ 38k (63.6\%); higher regret than A on 10/10 seeds \\
+NB3, stationary, 10 seeds & 577k $\pm$ 14k (73.3\%) & 581k $\pm$ 17k (73.0\%); higher regret than A on 5/10 seeds & 998k $\pm$ 579k (58.3\%); 2/10 collapsed; higher regret than A on 8/10 seeds & 1,521k $\pm$ 443k (31.6\%); 3/10 collapsed; higher regret than A on 10/10 seeds \\
+NB2, drift, 10 seeds & 561k $\pm$ 33k (71.6\%) & 590k $\pm$ 26k (71.4\%); higher regret than A on 7/10 seeds & 596k $\pm$ 32k (70.7\%); higher regret than A on 9/10 seeds & 1,024k $\pm$ 30k (56.4\%); higher regret than A on 10/10 seeds \\
+NB3, drift, 10 seeds & 787k $\pm$ 74k (66.6\%) & 779k $\pm$ 31k (66.9\%); higher regret than A on 6/10 seeds & 1,420k $\pm$ 441k (28.1\%); 6/10 collapsed; higher regret than A on 10/10 seeds & 1,886k $\pm$ 108k (2.6\%); 10/10 collapsed; higher regret than A on 10/10 seeds \\
+15 single models, stationary, seed 0 & 339k--776k (best C=100, lr 1) & 334k--758k (best C=100, lr 1) & -- & 721k--2,094k (best C=5, lr 0.01) \\
+\bottomrule
+\end{tabular}}
+\end{table*}

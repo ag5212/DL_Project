@@ -1,0 +1,21 @@
+\begin{table*}[t]
+\centering
+\caption{Cover Type with labels rotated every 500k rounds, 2.5M rounds, seeds 0--9 (regret: mean $\pm$ sample std). Recovery: rounds until the 10k-round moving accuracy is back to 90\% of its level before the rotation; median over recovered cases; not recovered out of 4 rotations $\times$ 10 seeds.}
+\label{tab:drift-extension}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Method & Regret at 2.5M & Acc.\ last 100k & Acc.\ in 100k after rotations & Median recovery & Not recovered \\
+\midrule
+\textbf{Ens-CE (main)} & \textbf{409,353 $\pm$ 2,241} & \textbf{79.5\%} & \textbf{72.0\%} & \textbf{28k} & \textbf{0/40} \\
+Ens-CE, lr 0.1 & 470,886 $\pm$ 9,327 & 78.2\% & 64.9\% & 47k & 0/40 \\
+NB2 & 561,489 $\pm$ 33,463 & 71.6\% & 56.6\% & 80k & 0/40 \\
+Single NB1, cross-entropy (lr 0.1) & 596,372 $\pm$ 115,964 & 72.5\% & 58.8\% & 74k & 1/40 \\
+Single NB1 (squared error) & 700,584 $\pm$ 169,927 & 66.3\% & 50.9\% & 82k & 6/40 \\
+Ens-SE & 747,792 $\pm$ 104,284 & 67.7\% & 48.6\% & 88k & 8/40 \\
+Ens-SE + $\gamma = 0.005$ & 778,280 $\pm$ 143,897 & 58.5\% & 49.1\% & 65k & 11/40 \\
+NB3 & 786,606 $\pm$ 73,655 & 66.6\% & 44.6\% & 96k & 1/40 \\
+Neural UCB ($\nu = 0.01$, $\lambda = 1$) & 788,373 $\pm$ 194,687 & 61.8\% & 46.6\% & 88k & 9/40 \\
+\bottomrule
+\end{tabular}
+\end{table*}

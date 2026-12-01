@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\caption{Stationary Cover Type, 2.5M rounds, seeds 0--9 (mean $\pm$ sample std). $\Delta$ is the change in regret relative to NB2.}
+\label{tab:stationary-extension}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Method & Regret at 2.5M & $\Delta$ vs NB2 & Acc.\ last 100k \\
+\midrule
+Ens-SE (squared error, $\gamma = 0$) & \textbf{281,921 $\pm$ 3,549} & $-$21.9\% & \textbf{85.3\% $\pm$ 0.2} \\
+Ensemble, bootstrapped ($p = 0.8$) & 293,968 $\pm$ 3,480 & $-$18.6\% & 84.8\% $\pm$ 0.2 \\
+\textbf{Ens-CE (main, cross-entropy, $\gamma = 0.005$)} & 299,031 $\pm$ 1,081 & $-$17.2\% & 83.9\% $\pm$ 0.1 \\
+Neural UCB & 331,391 $\pm$ 7,006 & $-$8.2\% & 82.6\% $\pm$ 0.5 \\
+Single NB1 ($\gamma = 0$) & 332,790 $\pm$ 7,416 & $-$7.9\% & 82.4\% $\pm$ 0.6 \\
+Neural TS & 333,042 $\pm$ 5,951 & $-$7.8\% & 82.4\% $\pm$ 0.5 \\
+Single NB1, cross-entropy (lr 0.1) & 339,986 $\pm$ 2,735 & $-$5.9\% & 82.4\% $\pm$ 0.2 \\
+NB2 & 361,142 $\pm$ 7,861 & -- & 81.3\% $\pm$ 0.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
