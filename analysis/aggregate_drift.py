@@ -1,7 +1,7 @@
 """Non-stationary (drift) results: tables, paired comparisons and figure (paper, Tables 4 and 6).
 
     python analysis/aggregate_drift.py                                   # results/drift
-    python analysis/aggregate_drift.py results/update_rules/drift_ruleCcap
+    python analysis/aggregate_drift.py results/update_rules/drift_ruleB
 
 Labels rotate every 500k steps (rotations at 0.5M, 1M, 1.5M, 2M). Writes, in the folder:
   results_table_drift.md       reproduction agents (Table 4) and extension agents (Table 6)

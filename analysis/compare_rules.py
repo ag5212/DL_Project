@@ -1,9 +1,9 @@
-"""Capped rule C vs rule A for NeuralBandit2 and NeuralBandit3, paired by seed.
+"""Capped Rule B vs Rule A for NeuralBandit2 and NeuralBandit3, paired by seed.
 
     python analysis/compare_rules.py
 
 Rule A runs:        results/stationary/, results/drift/
-Capped rule C runs: results/update_rules/stationary_ruleCcap/, results/update_rules/drift_ruleCcap/
+Capped Rule B runs: results/update_rules/stationary_ruleB/, results/update_rules/drift_ruleB/
 
 The same seed gives the same start row under both rules, so each seed is
 compared with itself. For each setting and agent this reports the mean
@@ -22,8 +22,8 @@ RES = ROOT / 'results'
 SEEDS = range(10)
 REF = 0.93
 COLLAPSE = 0.2
-SETTINGS = [('Stationary', 'stationary', 'update_rules/stationary_ruleCcap'),
-            ('Drift', 'drift', 'update_rules/drift_ruleCcap')]
+SETTINGS = [('Stationary', 'stationary', 'update_rules/stationary_ruleB'),
+('Drift', 'drift', 'update_rules/drift_ruleB')]
 AGENTS = {'nb2': 'NeuralBandit2', 'nb3': 'NeuralBandit3'}
 
 
@@ -41,9 +41,9 @@ def metrics(folder, name):
 
 
 n = len(SEEDS)
-summary = ['| Setting | Algorithm | Last 100k, rule A | Last 100k, capped C | Difference (pts) '
-           '| Seeds capped higher | Regret, rule A | Regret, capped C | Difference '
-           '| Seeds capped lower | Collapsed, rule A | Collapsed, capped C |',
+summary = ['| Setting | Algorithm | Last 100k, Rule A | Last 100k, Rule B | Difference (pts) '
+           '| Seeds B higher | Regret, Rule A | Regret, Rule B | Difference '
+           '| Seeds B lower | Collapsed, Rule A | Collapsed, Rule B |',
            '|---|---|---|---|---|---|---|---|---|---|---|---|']
 detail = []
 
@@ -66,7 +66,7 @@ for setting, folder_a, folder_c in SETTINGS:
             f'| {(acc_a < COLLAPSE).sum()}/{n} | {(acc_c < COLLAPSE).sum()}/{n} |')
 
         detail += ['', f'### {setting}, {label}', '',
-                   '| Seed | Last 100k, rule A | Last 100k, capped C | Regret, rule A | Regret, capped C |',
+                   '| Seed | Last 100k, Rule A | Last 100k, Rule B | Regret, Rule A | Regret, Rule B |',
                    '|---|---|---|---|---|']
         for s in range(n):
             detail.append(f'| {s} | {acc_a[s]:.4f} | {acc_c[s]:.4f} '
@@ -76,8 +76,8 @@ if len(summary) == 2:
     sys.exit('No complete pairs of folders found.')
 
 text = '\n'.join(
-    ['# Capped rule C vs rule A (NeuralBandit2 and NeuralBandit3)', '',
-     'Capped rule C trains the played network on every play with weight min(1/P, 10); '
+    ['# Capped Rule B vs Rule A (NeuralBandit2 and NeuralBandit3)', '',
+     'Rule B trains the played network on every play with weight min(1/P, 10); '
      'rule A trains only when the played class is the predicted class (Eq. 1 as printed). '
      f'Ten seeds, 2.5M steps; same seed = same start row under both rules. '
      f'Differences are capped minus rule A. A run counts as collapsed if its last-100k '

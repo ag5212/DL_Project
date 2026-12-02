@@ -13,7 +13,7 @@
   references           nb1_h100_lr1 (single network), nb2
 --exploration (100k steps):
   seed 0: NB2's 15-model committee used as an ensemble (comm_*): TS and UCB under rule A
-          (train only when played = predicted) and rule E (= the paper's rule B), UCB with
+          (train only when played = predicted)           and rule E (= Rule C, weight 1), UCB with
           beta in {0, 1, 2}; NB2 for reference. Also saves the share of rounds that trained.
   seeds 0-4: boot_ts vs boot_avg vs the single network nb1_h100_lr1.
 Then: python analysis/analyze_extension.py and python analysis/exploration_ablation.py

@@ -4,9 +4,9 @@ Random, Banditron, LinUCB (disjoint), Contextual Thompson Sampling (CTS),
 NeuralBandit1 (one sigmoid network per action, no biases, squared error),
 NeuralBandit2 (EXP3 over 15 NB1 models) and NeuralBandit3 (one EXP3 per action).
 
-The neural agents use update rule A (Eq. 1 as printed): a network trains only when
-the played action is the predicted action, with step lr / P(played). Rules B, C and
-capped C are in update_rules.py.
+the neural agents use update rule A (Eq. 1 as printed): a network trains only when
+the played action is the predicted action, with step lr / P(played). Rules B and C
+are in update_rules.py.
 
 run() replays the shuffled data in a loop from a seed-dependent start row; with
 drift_every set, the labels rotate (y -> (y + 1) mod K) every drift_every steps.

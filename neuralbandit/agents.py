@@ -11,12 +11,12 @@ Reproduction (Section 3)
   banditron_g<g>, linucb_a<a>, cts_v<v>  baseline tuning grid (seed 0)
 
 Update rules (Section 3.6)
-  nb2_rule<R>, nb3_rule<R>               R in {B, C, Ccap}
+  nb2_rule<R>, nb3_rule<R>               R in {B, C}
   nb1_rule<R>_h<C>_lr<lr>                single NB1 under rule R
 
 NeuralBandit++ and extension baselines (Sections 4-5)
   ensce_g<g>_lr<lr>                      NeuralBandit++ (Ens-CE): 10 x (100 hidden), averaging,
-                                         cross-entropy, rule B, gamma g. Main: ensce_g0.005_lr1
+                                         cross-entropy, rule C, gamma g. Main: ensce_g0.005_lr1
   boot_avg_p1                            Ens-SE: same ensemble, squared error, gamma 0
   boot_avg_p1_g<g>                       Ens-SE plus gamma random exploration
   boot_avg                               Ens-SE, bootstrapped (each member trains w.p. 0.8)
@@ -31,9 +31,9 @@ Ablations (Section 6)
   boot_ts                                bootstrapped ensemble Thompson sampling
   boot_ucb_b<beta>                       bootstrapped ensemble with UCB bonus
   comm_<ts|ucb>_<A|E>[_b<beta>]          NB2's heterogeneous committee used as an ensemble,
-                                         rule A or E (= the paper's rule B)
+                                         rule A or E (= Rule C, weight 1)
 
-In EnsembleBandit, rule 'E' is the paper's rule B (train on every play, step lr).
+In EnsembleBandit, rule 'E' is Rule C (train on every play, step lr).
 """
 from .bandit import (RandomAgent, BanditronAgent, LinUCBAgent, CTSAgent,
                      NeuralBandit1, NeuralBandit2, NeuralBandit3)
@@ -56,7 +56,7 @@ def _h_lr(part_h, part_lr):
 def make_agent(name, seed, n_actions=N_ACTIONS, n_features=N_FEATURES):
     K, D = n_actions, n_features
 
-    # ---- update-rule variants: 'nb2_ruleB', 'nb3_ruleCcap', 'nb1_ruleC_h100_lr1'
+    # ---- update-rule variants: 'nb2_ruleB', 'nb3_ruleC', 'nb1_ruleC_h100_lr1'
     if '_rule' in name:
         parts = name.split('_')
         base, rule = parts[0], parts[1][len('rule'):]
@@ -101,7 +101,7 @@ def make_agent(name, seed, n_actions=N_ACTIONS, n_features=N_FEATURES):
         h, lr = _h_lr(h, lr)
         return NeuralBandit1(K, D, n_hidden=h, lr=lr, gamma=GAMMA, seed=seed)
 
-    # ---- ensembles of 10 x (100 hidden, lr 1), averaging (ucb with beta 0), rule E (= paper's rule B)
+    # ---- ensembles of 10 x (100 hidden, lr 1), averaging (ucb with beta 0), rule E (= Rule C)
     if name.startswith('ensce_'):                    # NeuralBandit++, e.g. 'ensce_g0.005_lr1'
         _, g, lr = name.split('_')
         return EnsembleBandit(make_bootstrap(seed, lr=float(lr[2:]), n_features=D), mode='ucb', beta=0.0,

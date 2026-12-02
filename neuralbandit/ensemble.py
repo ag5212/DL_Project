@@ -11,8 +11,8 @@ Update rules:
      step = lr * min(1/P, cap). Under ensemble TS, P is the vote fraction and
      can be far below 1, so rule A is capped too.
   C: train on every play, step = lr * min(1/P, cap).
-  E: train on every play, step = lr. This is the paper's "rule B"; it is the
-     rule used by NeuralBandit++.
+  E: train on every play, step = lr. This is the standard-weight Rule C;
+     it is the rule used by NeuralBandit++.
 
 loss='ce' trains every member with cross-entropy instead of squared error.
 """

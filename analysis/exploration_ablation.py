@@ -4,7 +4,7 @@
 
 Reads results/ablations/exploration/ (written by run_ablations.py --exploration) and prints:
   1. seed 0: NB2's 15-model committee used as an ensemble. Ensemble TS and UCB under
-     rule A (train only when played = predicted) and rule E (= the paper's rule B),
+     rule A (train only when played = predicted) and rule E (= Rule C, weight 1),
      with the share of rounds on which the networks trained; NB2 for reference.
   2. seeds 0-4: ensemble Thompson sampling (boot_ts) and averaging (boot_avg) against
      the single network nb1_h100_lr1, paired by seed.

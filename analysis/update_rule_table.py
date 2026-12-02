@@ -1,10 +1,10 @@
-"""Update-rule table: regret and accuracy under rules A, B, capped C and C (paper, Table 3).
+"""Update-rule table: regret and accuracy under rules A, B and C (paper, Table 3).
 
     python analysis/update_rule_table.py
 
 Reads
   rule A                 results/stationary, results/drift, results/single_models
-  rules B, C, capped C   results/update_rules/<stationary|drift>_rule<B|C|Ccap>,
+  rules B, C             results/update_rules/<stationary|drift>_rule<B|C>,
                          results/update_rules/singles_rule<B|C>
 and writes results/update_rules/update_rule_table.md and .tex.
 Works with partial results: missing cells print as "–".
@@ -19,14 +19,12 @@ R = ROOT / 'results'
 U = R / 'update_rules'
 SEEDS = range(10)
 SIZES, LRS = [1, 5, 25, 50, 100], [0.01, 0.1, 1]
-RULES = ['A', 'B', 'Ccap', 'C']
-HEAD = ['Setting', 'Rule A', 'Rule B (weight 1)', 'Capped rule C (weight ≤ 10)', 'Rule C (weight up to 1,400)']
+RULES = ['A', 'B', 'C']
+HEAD = ['Setting', 'Rule A', 'Rule B (weight ≤ 10)', 'Rule C (weight 1)']
 
 FOLDERS = {
     ('A', 'stationary'): [R / 'stationary'],
     ('A', 'drift'): [R / 'drift'],
-    ('Ccap', 'stationary'): [U / 'stationary_ruleCcap'],
-    ('Ccap', 'drift'): [U / 'drift_ruleCcap'],
     ('B', 'stationary'): [U / 'stationary_ruleB'],
     ('B', 'drift'): [U / 'drift_ruleB'],
     ('C', 'stationary'): [U / 'stationary_ruleC'],

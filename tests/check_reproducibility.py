@@ -39,8 +39,6 @@ QUICK = [
     ('single_models', 'nb1_h25_lr0.1', None, 0, Q, False),
     (U + 'stationary_ruleB', 'nb2_ruleB', 'nb2', 5, Q, False),
     (U + 'stationary_ruleC', 'nb3_ruleC', 'nb3', 6, Q, False),
-    (U + 'stationary_ruleCcap', 'nb2_ruleCcap', 'nb2', 7, Q, False),
-    (U + 'singles_ruleB', 'nb1_ruleB_h50_lr1', 'nb1_h50_lr1', 0, Q, False),
     (U + 'singles_ruleC', 'nb1_ruleC_h100_lr0.1', 'nb1_h100_lr0.1', 0, Q, False),
     ('extension', 'ensce_g0.005_lr1', None, 0, Q, False),
     ('extension', 'boot_avg', None, 3, Q, False),
@@ -60,7 +58,7 @@ QUICK = [
 FULL = [
     ('drift', 'ensce_g0.005_lr1', None, 0, 600_000, True),
     ('drift', 'nb2', None, 1, 600_000, True),
-    (U + 'drift_ruleCcap', 'nb3_ruleCcap', 'nb3', 2, 600_000, True),
+    (U + 'drift_ruleB', 'nb3_ruleB', 'nb3', 2, 600_000, True),
 ]
 
 

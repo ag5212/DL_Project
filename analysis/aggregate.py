@@ -1,7 +1,7 @@
 """Stationary results: table, paired comparisons and regret figure.
 
     python analysis/aggregate.py                                          # results/stationary (Table 2)
-    python analysis/aggregate.py results/update_rules/stationary_ruleCcap   # any folder of <agent>_seed<k>.npy
+    python analysis/aggregate.py results/update_rules/stationary_ruleB   # any folder of <agent>_seed<k>.npy
 
 Agents whose reward files are missing from the folder are skipped, and so are
 paired comparisons that involve them.

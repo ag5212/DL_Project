@@ -12,7 +12,7 @@ Evaluation (seeds 0-9, 2.5M steps):
 
 Main method: ensce_g0.005_lr1 = NeuralBandit++ (Ens-CE): 10 networks (100 hidden, lr 1)
 with different initial weights, averaged; cross-entropy; gamma 0.005; every member trains
-the played action on every round with step lr (rule B). See neuralbandit/agents.py for all names.
+the played action on every round with step lr (Rule C). See neuralbandit/agents.py for all names.
 A 10-member ensemble run takes about 13.5 min.
 Then: python analysis/analyze_extension.py, analysis/aggregate_drift.py, analysis/analyze_drift.py
 """

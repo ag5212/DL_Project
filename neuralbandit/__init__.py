@@ -2,7 +2,7 @@
 
 Modules
   bandit        reproduction agents (Random, Banditron, LinUCB, CTS, NB1, NB2, NB3) and run()
-  update_rules  NB1/NB2/NB3 under update rules B, C and capped C
+  update_rules  NB1/NB2/NB3 under update rules B and C
   committee     scores every member of an ensemble in one pass
   ensemble      EnsembleBandit: NeuralBandit++ and the ensemble ablations
   ce_loss       NB1 trained with cross-entropy

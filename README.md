@@ -100,27 +100,26 @@ with the acting model's P; NB3 updates only the played action's EXP3; shuffle se
 ### Update-rule study (Section 3.6, Table 3)
 
 ```bash
-python run_update_rules.py                # NB2 and NB3 under rules B, C, capped C; stationary + drift; seeds 0-9
+python run_update_rules.py                # NB2 and NB3 under rules B and C; stationary + drift; seeds 0-9
 python run_update_rules.py --singles      # the 15 NB1 models under rules B and C, seed 0
 python analysis/update_rule_table.py      # Table 3 -> results/update_rules/update_rule_table.md / .tex
-python analysis/compare_rules.py          # capped C vs A, per seed -> results/update_rules/rule_comparison.md
+python analysis/compare_rules.py          # Rule B vs A, per seed -> results/update_rules/rule_comparison.md
 ```
 
 | Rule | What trains | Code |
 |---|---|---|
 | A (main) | played network, only when played = predicted; step `lr / P` | `neuralbandit/bandit.py` |
-| B | played network on every play; step `lr` | `neuralbandit/update_rules.py` |
-| C | played network on every play; step `lr / P` (up to 1,400 × lr) | `neuralbandit/update_rules.py` |
-| Capped C | played network on every play; step `lr · min(1/P, 10)` | `neuralbandit/update_rules.py` |
+| B (capped) | played network on every play; step `lr · min(1/P, 10)` | `neuralbandit/update_rules.py` |
+| C (standard weight) | played network on every play; step `lr` | `neuralbandit/update_rules.py` |
 
-The 120 NB2/NB3 runs take about 9–10 h with 4 workers. Use `--rules` and `--settings` to run a subset.
+The 80 NB2/NB3 rule-study runs take about 6–7 h with 4 workers. Use `--rules` and `--settings` to run a subset.
 
 ## Part 2: NeuralBandit++ (Sections 4–5)
 
 NeuralBandit++ (`ensce_g0.005_lr1`, "Ens-CE") averages 10 networks of 100 hidden units (lr 1)
 that differ only in their initial weights. It plays the argmax of the mean output with
 probability 1 − γ (γ = 0.005) and a uniformly random action otherwise. Every member trains the
-played action's network on every round with step lr (rule B), using binary cross-entropy.
+played action's network on every round with step lr (Rule C), using binary cross-entropy.
 
 ```bash
 # tuning, held-out seed 100
@@ -161,7 +160,7 @@ python analysis/exploration_ablation.py   # committee-as-ensemble, rule A vs B i
 | NB2's committee as an ensemble | `comm_ucb_E_b0.0` vs `nb2`, seed 0, 100k | `--exploration` |
 | Update rule inside the ensemble | `comm_ts_A` vs `comm_ts_E`; `comm_ucb_A_b1.0` vs `comm_ucb_E_b1.0`; `comm_ucb_A_b2.0` | `--exploration` |
 
-In `EnsembleBandit`, rule `'E'` is the paper's **rule B** (train on every play, step lr).
+In `EnsembleBandit`, rule `'E'` is Rule C (train on every play, step lr).
 
 ## Part 4: Statlog (Shuttle) transfer (Section 5.4)
 
@@ -242,7 +241,7 @@ its length.
 ├── diagnose_drift.py            # Gap B: dead arms under drift
 ├── neuralbandit/
 │   ├── bandit.py                # Random, Banditron, LinUCB, CTS, NB1, NB2, NB3 (rule A) and run()
-│   ├── update_rules.py          # NB1/NB2/NB3 under rules B, C and capped C
+│   ├── update_rules.py          # NB1/NB2/NB3 under Rules B and C
 │   ├── committee.py             # scores all ensemble members in one pass (shared weight views)
 │   ├── ensemble.py              # EnsembleBandit: NeuralBandit++ and ensemble ablations
 │   ├── ce_loss.py               # NB1 with cross-entropy
@@ -255,7 +254,7 @@ its length.
 │   ├── aggregate.py             # Table 2 + figure
 │   ├── aggregate_drift.py       # Tables 4 and 6 + figure
 │   ├── update_rule_table.py     # Table 3
-│   ├── compare_rules.py         # capped rule C vs rule A, per seed
+│   ├── compare_rules.py         # capped Rule B vs Rule A, per seed
 │   ├── analyze_extension.py     # Table 5, tuning grids, seed-100 ablations
 │   ├── analyze_drift.py         # drift segments, pilot, paired comparisons
 │   ├── early_regret.py          # short-horizon regret
@@ -267,7 +266,7 @@ its length.
 │   ├── stationary/              # reproduction, rule A, seeds 0-9 (+ table and figure)
 │   ├── drift/                   # reproduction and extension agents with drift, seeds 0-9
 │   ├── single_models/           # 15 NB1 models, rule A, seed 0
-│   ├── update_rules/            # <stationary|drift>_rule<B|C|Ccap>/, singles_rule<B|C>/, tables
+│   ├── update_rules/            # <stationary|drift>_rule<B|C>/, singles_rule<C>/, tables
 │   ├── extension/               # extension agents, stationary, seeds 0-9
 │   ├── tuning/                  # seed-100 grids (500k steps)
 │   ├── drift_pilot/             # seed-100 drift pilot
@@ -289,7 +288,7 @@ The main ones:
 | Name | Paper | Agent |
 |---|---|---|
 | `nb2`, `nb3` | NB2, NB3 | committees of 15 NB1 models, EXP3 selection |
-| `ensce_g0.005_lr1` | **Ens-CE / NeuralBandit++** | 10 × (100 hidden, lr 1), averaged, cross-entropy, γ = 0.005, rule B |
+| `ensce_g0.005_lr1` | **Ens-CE / NeuralBandit++** | 10 × (100 hidden, lr 1), averaged, cross-entropy, γ = 0.005, Rule C |
 | `boot_avg_p1` | Ens-SE | same ensemble, squared error, γ = 0 |
 | `boot_avg_p1_g0.005` | Ens-SE + γ = 0.005 | |
 | `boot_avg` | Ensemble, bootstrapped (p = 0.8) | each member trains on a step with probability 0.8 |

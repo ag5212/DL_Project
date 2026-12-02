@@ -1,13 +1,13 @@
 """Part 1b: the update-rule study (paper, Section 3.6, Table 3).
 
-    python run_update_rules.py                       NB2 and NB3 under rules B, C and capped C,
+    python run_update_rules.py                       NB2 and NB3 under rules B and C,
                                                      stationary and drift, seeds 0-9 (120 runs)
     python run_update_rules.py --rules B             one rule only
     python run_update_rules.py --settings drift      one setting only
     python run_update_rules.py --singles             15 single NB1 models, seed 0, under rules B and C
 
 Rule A is the main reproduction (run_reproduction.py). Results:
-    results/update_rules/<stationary|drift>_rule<B|C|Ccap>/<nb2|nb3>_seed<k>.npy
+    results/update_rules/<stationary|drift>_rule<B|C>/<nb2|nb3>_seed<k>.npy
     results/update_rules/singles_rule<B|C>/nb1_h<C>_lr<lr>_seed0.npy
 Each NB2/NB3 run takes 13-18 min; all 120 take roughly 9-10 h with 4 workers.
 Then: python analysis/update_rule_table.py and python analysis/compare_rules.py
@@ -39,7 +39,7 @@ def build_jobs(args):
 
 if __name__ == '__main__':
     ap = base_parser(__doc__)
-    ap.add_argument('--rules', nargs='+', default=['B', 'C', 'Ccap'], choices=['B', 'C', 'Ccap'])
+    ap.add_argument('--rules', nargs='+', default=['B', 'C'], choices=['B', 'C'])
     ap.add_argument('--settings', nargs='+', default=['stationary', 'drift'], choices=['stationary', 'drift'])
     ap.add_argument('--singles', action='store_true', help='15 single NB1 models (seed 0) under rules B and C')
     args = ap.parse_args()
